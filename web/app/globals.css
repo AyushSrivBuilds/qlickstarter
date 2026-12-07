@@ -320,7 +320,35 @@ footer .wrap.foot-base{display:flex;justify-content:space-between;gap:12px;flex-
 .section-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .section-h p{color:var(--muted);max-width:42em;margin:8px 0 0}
 .home-hero{background:radial-gradient(90% 120% at 90% 0%,#173A8A 0,transparent 60%),var(--navy);color:#fff;overflow:hidden}
-.home-hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;padding-block:clamp(56px,8vw,112px)}
+.hero-slider{position:relative}
+.hero-slider-viewport{overflow:hidden;width:100%}
+.hero-slider-track{display:flex;transition:transform .75s cubic-bezier(.22,1,.36,1);will-change:transform}
+@media(prefers-reduced-motion:reduce){.hero-slider-track{transition:none}}
+.hero-slide{flex:0 0 100%;width:100%;display:flex;align-items:center}
+.home-hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;padding-block:clamp(44px,6vw,84px) clamp(28px,4vw,44px)}
+.home-hero .wrap.hero-banner-wrap{display:block;padding-block:clamp(28px,4vw,48px) 20px}
+.hero-banner-card{max-width:860px;margin:0 auto;border-radius:20px;overflow:hidden;background:rgba(11,31,58,.78);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 50px rgba(4,12,28,.45)}
+.hero-banner-media{background:#071426;line-height:0}
+.hero-banner-media img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;margin:0 auto}
+.hero-banner-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 20px;background:linear-gradient(90deg,rgba(15,38,76,.96),rgba(23,58,138,.88));border-top:1px solid rgba(255,255,255,.12)}
+.hero-banner-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.live-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.45);color:#FECACA;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.28)}
+@media(prefers-reduced-motion:no-preference){.live-dot{animation:livepulse 1.6s ease-in-out infinite}}
+@keyframes livepulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.2)}}
+.hero-banner-title{font-weight:700;font-size:clamp(14px,1.5vw,16.5px);color:#fff}
+a.btn.live-btn{background:#DC2626;color:#fff;gap:8px;white-space:nowrap;box-shadow:0 6px 18px rgba(220,38,38,.35);transition:transform .15s,background .15s}
+a.btn.live-btn:hover{background:#B91C1C;transform:translateY(-1px)}
+.home-hero .wrap.hero-slider-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:0 24px}
+.hero-slider-dots{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button.hero-dot{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--on-navy);font-size:13px;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+button.hero-dot.active{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);color:#fff}
+.hero-dot-bar{width:18px;height:4px;border-radius:999px;background:currentColor;opacity:.45;transition:width .25s,opacity .25s}
+button.hero-dot.active .hero-dot-bar{width:28px;opacity:1;background:var(--gold)}
+.hero-slider-arrows{display:flex;align-items:center;gap:8px}
+button.hero-arrow{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:36px;padding:0;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1}
+button.hero-arrow:hover{background:rgba(255,255,255,.18)}
+@media(max-width:600px){.hero-banner-bar{padding:12px 14px}a.btn.live-btn{width:100%;justify-content:center}.hero-dot-label{display:none}}
 .home-hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.035em}
 .home-hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .home-hero .btn.light{background:#fff;color:var(--navy)}

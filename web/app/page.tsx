@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api, fmtIST } from "@/lib/api";
 import OppCard from "@/components/OppCard";
 import ProgramCard from "@/components/ProgramCard";
+import HomeHeroSlider from "@/components/HomeHeroSlider";
 
 const JOURNEYS = [
   { n: "Learn", t: "Learn AI", d: "Hands-on workshops, from AI literacy to building your first agent.", href: "/ai-campus", go: "Explore AI Campus" },
@@ -37,24 +38,8 @@ export default function Home() {
   const live = quiz?.challenges.filter((c: any) => c.phase === "live") || [];
   return (
     <>
-      {/* 1. Hero and ecosystem positioning */}
-      <section className="home-hero">
-        <div className="wrap">
-          <div>
-            <span className="eyebrow">A global alumni–industry innovation ecosystem</span>
-            <h1>Great connections. Greater possibilities.</h1>
-            <p className="lede">Discover people, ideas and opportunities. Learn practical AI skills, collaborate across industries and build solutions that make a difference.</p>
-            <div className="cta"><Link className="btn light" href="/join">Join the ecosystem</Link><Link className="btn outline" href="/discover">Explore opportunities</Link></div>
-            <div className="pillars"><span>Connect</span><span>Learn</span><span>Innovate</span><span>Collaborate</span><span>Grow</span></div>
-          </div>
-          <div className="collage" aria-hidden="true">
-            <div><i>◎</i><b>AI Campus</b><small>Learn AI. Build agents.</small></div>
-            <div><i>◇</i><b>Innovation Warehouse</b><small>Ideas looking for builders</small></div>
-            <div><i>⟡</i><b>Community</b><small>Alumni, founders, industry</small></div>
-            <div><i>Q</i><b>Q Points</b><small>Earned for real contributions</small></div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Hero banner & ecosystem auto-slider */}
+      <HomeHeroSlider />
       <section className="wrap section tight">
         <div className="section-h"><div><span className="eyebrow">Where ambition meets opportunity</span><h2>Four ways in</h2></div></div>
         <div className="journeys">{JOURNEYS.map(j => (
