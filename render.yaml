@@ -1,0 +1,33 @@
+# Render Blueprint: one free web service. The database is Neon's free Postgres (Render's free
+# database expires after 30 days). Email goes through Brevo's free HTTP API (free Render services
+# cannot use SMTP ports).
+services:
+  - type: web
+    name: qlickstarter
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL          # Neon connection string (postgresql://...?sslmode=require)
+        sync: false
+      - key: JOB_TOKEN             # copy this value into the GitHub secret JOB_TOKEN for the weekly digest
+        generateValue: true
+      - key: BREVO_API_KEY         # Brevo > SMTP & API > API keys
+        sync: false
+      - key: MAIL_FROM_EMAIL       # a sender address you verified in Brevo
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL # first administrator; created on first start
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD  # at least 12 characters; delete this variable after first sign-in
+        sync: false
+      - key: ADMIN_2FA_REQUIRED    # leave unset (or true). "false" lets admins in with a password alone; the admin page then shows a warning
+        sync: false
+      - key: CORS_ORIGINS
+        value: ""

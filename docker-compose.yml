@@ -1,0 +1,19 @@
+# Local run of the production setup: docker compose up --build, then open http://localhost:8000
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: qlick, POSTGRES_PASSWORD: qlick, POSTGRES_DB: qlickstarter}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U qlick"], interval: 5s, retries: 10}
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://qlick:qlick@db:5432/qlickstarter
+      JWT_SECRET: local-dev-secret-change-me
+      PUBLIC_BASE_URL: http://localhost:8000
+      BOOTSTRAP_ADMIN_EMAIL: admin@example.com
+      BOOTSTRAP_ADMIN_PASSWORD: change-me-please-123
+    ports: ["8000:8000"]
+    depends_on: {db: {condition: service_healthy}}
+volumes:
+  pgdata:

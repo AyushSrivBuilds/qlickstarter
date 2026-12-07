@@ -1,0 +1,22 @@
+# Sends the weekly digest. Render's free plan has no cron jobs, so GitHub calls the app instead.
+# Runs daily at 08:00 IST: each member gets at most one digest per week (Monday's run sends most of them;
+# later runs finish anyone left over by Brevo's free daily limit).
+# Setup: add repository secrets APP_URL (e.g. https://qlickstarter.onrender.com) and JOB_TOKEN (same value as on Render).
+name: weekly-digest
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger digest
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          JOB_TOKEN: ${{ secrets.JOB_TOKEN }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$JOB_TOKEN" ]; then echo "APP_URL or JOB_TOKEN not set; skipping."; exit 0; fi
+          # The free service sleeps when idle; the first request wakes it.
+          curl -s -o /dev/null --retry 5 --retry-delay 15 --max-time 90 "$APP_URL/api/health" || true
+          curl -fsS --retry 3 --retry-delay 20 --max-time 120 -X POST -H "X-Job-Token: $JOB_TOKEN" "$APP_URL/api/jobs/weekly-digest"
